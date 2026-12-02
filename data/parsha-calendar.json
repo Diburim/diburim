@@ -2,7 +2,7 @@
   "approvedForMetadata": true,
   "source": "Hebcal",
   "sourceUrl": "https://www.hebcal.com/",
-  "fetchedFrom": "https://www.hebcal.com/hebcal/?v=1&cfg=json&s=on&start=2025-10-01&end=2026-11-15&geo=geoname&geonameid=5128581",
+  "fetchedFrom": "https://www.hebcal.com/hebcal/?v=1&cfg=json&s=on&start=2025-10-01&end=2027-12-31&geo=geoname&geonameid=5128581",
   "locationLabel": "New York, NY (Diaspora)",
   "geonameid": 5128581,
   "notes": "Shabbat parsha dates for catalog `date` fields. Edit geonameid and re-run fetch_parsha_calendar.py for Israel or another city.",
@@ -379,6 +379,379 @@
       "parshas": [
         "Toldot"
       ]
+    },
+    {
+      "date": "2026-11-21",
+      "hebcalTitle": "Parashat Vayetzei",
+      "parshas": [
+        "Vayetzei"
+      ]
+    },
+    {
+      "date": "2026-11-28",
+      "hebcalTitle": "Parashat Vayishlach",
+      "parshas": [
+        "Vayishlach"
+      ]
+    },
+    {
+      "date": "2026-12-05",
+      "hebcalTitle": "Parashat Vayeshev",
+      "parshas": [
+        "Vayeshev"
+      ]
+    },
+    {
+      "date": "2026-12-12",
+      "hebcalTitle": "Parashat Miketz",
+      "parshas": [
+        "Miketz"
+      ]
+    },
+    {
+      "date": "2026-12-19",
+      "hebcalTitle": "Parashat Vayigash",
+      "parshas": [
+        "Vayigash"
+      ]
+    },
+    {
+      "date": "2026-12-26",
+      "hebcalTitle": "Parashat Vayechi",
+      "parshas": [
+        "Vayechi"
+      ]
+    },
+    {
+      "date": "2027-01-02",
+      "hebcalTitle": "Parashat Shemot",
+      "parshas": [
+        "Shemos"
+      ]
+    },
+    {
+      "date": "2027-01-09",
+      "hebcalTitle": "Parashat Vaera",
+      "parshas": [
+        "Vaera"
+      ]
+    },
+    {
+      "date": "2027-01-16",
+      "hebcalTitle": "Parashat Bo",
+      "parshas": [
+        "Bo"
+      ]
+    },
+    {
+      "date": "2027-01-23",
+      "hebcalTitle": "Parashat Beshalach",
+      "parshas": [
+        "Beshalach"
+      ]
+    },
+    {
+      "date": "2027-01-30",
+      "hebcalTitle": "Parashat Yitro",
+      "parshas": [
+        "Yitro"
+      ]
+    },
+    {
+      "date": "2027-02-06",
+      "hebcalTitle": "Parashat Mishpatim",
+      "parshas": [
+        "Mishpatim"
+      ]
+    },
+    {
+      "date": "2027-02-13",
+      "hebcalTitle": "Parashat Terumah",
+      "parshas": [
+        "Terumah"
+      ]
+    },
+    {
+      "date": "2027-02-20",
+      "hebcalTitle": "Parashat Tetzaveh",
+      "parshas": [
+        "Tetzaveh"
+      ]
+    },
+    {
+      "date": "2027-02-27",
+      "hebcalTitle": "Parashat Ki Tisa",
+      "parshas": [
+        "Ki Sisa"
+      ]
+    },
+    {
+      "date": "2027-03-06",
+      "hebcalTitle": "Parashat Vayakhel",
+      "parshas": [
+        "Vayakhel-Pekudei"
+      ]
+    },
+    {
+      "date": "2027-03-13",
+      "hebcalTitle": "Parashat Pekudei",
+      "parshas": [
+        "Vayakhel-Pekudei"
+      ]
+    },
+    {
+      "date": "2027-03-20",
+      "hebcalTitle": "Parashat Vayikra",
+      "parshas": [
+        "Vayikra"
+      ]
+    },
+    {
+      "date": "2027-03-27",
+      "hebcalTitle": "Parashat Tzav",
+      "parshas": [
+        "Tzav"
+      ]
+    },
+    {
+      "date": "2027-04-03",
+      "hebcalTitle": "Parashat Shmini",
+      "parshas": [
+        "Shmini"
+      ]
+    },
+    {
+      "date": "2027-04-10",
+      "hebcalTitle": "Parashat Tazria",
+      "parshas": [
+        "Tazria-Metzora"
+      ]
+    },
+    {
+      "date": "2027-04-17",
+      "hebcalTitle": "Parashat Metzora",
+      "parshas": [
+        "Tazria-Metzora"
+      ]
+    },
+    {
+      "date": "2027-05-01",
+      "hebcalTitle": "Parashat Achrei Mot",
+      "parshas": [
+        "Acharei Mot-Kedoshim"
+      ]
+    },
+    {
+      "date": "2027-05-08",
+      "hebcalTitle": "Parashat Kedoshim",
+      "parshas": [
+        "Acharei Mot-Kedoshim"
+      ]
+    },
+    {
+      "date": "2027-05-15",
+      "hebcalTitle": "Parashat Emor",
+      "parshas": [
+        "Emor"
+      ]
+    },
+    {
+      "date": "2027-05-22",
+      "hebcalTitle": "Parashat Behar",
+      "parshas": [
+        "Behar-Bechukotai"
+      ]
+    },
+    {
+      "date": "2027-05-29",
+      "hebcalTitle": "Parashat Bechukotai",
+      "parshas": [
+        "Behar-Bechukotai"
+      ]
+    },
+    {
+      "date": "2027-06-05",
+      "hebcalTitle": "Parashat Bamidbar",
+      "parshas": [
+        "Bamidbar"
+      ]
+    },
+    {
+      "date": "2027-06-19",
+      "hebcalTitle": "Parashat Nasso",
+      "parshas": [
+        "Nasso"
+      ]
+    },
+    {
+      "date": "2027-06-26",
+      "hebcalTitle": "Parashat Beha’alotcha",
+      "parshas": [
+        "Behaaloscha"
+      ]
+    },
+    {
+      "date": "2027-07-03",
+      "hebcalTitle": "Parashat Sh’lach",
+      "parshas": [
+        "Shlach"
+      ]
+    },
+    {
+      "date": "2027-07-10",
+      "hebcalTitle": "Parashat Korach",
+      "parshas": [
+        "Korach"
+      ]
+    },
+    {
+      "date": "2027-07-17",
+      "hebcalTitle": "Parashat Chukat-Balak",
+      "parshas": [
+        "Chukat",
+        "Balak"
+      ]
+    },
+    {
+      "date": "2027-07-24",
+      "hebcalTitle": "Parashat Pinchas",
+      "parshas": [
+        "Pinchas"
+      ]
+    },
+    {
+      "date": "2027-07-31",
+      "hebcalTitle": "Parashat Matot-Masei",
+      "parshas": [
+        "Matot-Masei"
+      ]
+    },
+    {
+      "date": "2027-08-07",
+      "hebcalTitle": "Parashat Devarim",
+      "parshas": [
+        "Devarim"
+      ]
+    },
+    {
+      "date": "2027-08-14",
+      "hebcalTitle": "Parashat Vaetchanan",
+      "parshas": [
+        "Vaetchanan"
+      ]
+    },
+    {
+      "date": "2027-08-21",
+      "hebcalTitle": "Parashat Eikev",
+      "parshas": [
+        "Eikev"
+      ]
+    },
+    {
+      "date": "2027-08-28",
+      "hebcalTitle": "Parashat Re’eh",
+      "parshas": [
+        "Re'eh"
+      ]
+    },
+    {
+      "date": "2027-09-04",
+      "hebcalTitle": "Parashat Shoftim",
+      "parshas": [
+        "Shoftim"
+      ]
+    },
+    {
+      "date": "2027-09-11",
+      "hebcalTitle": "Parashat Ki Teitzei",
+      "parshas": [
+        "Ki Teitzei"
+      ]
+    },
+    {
+      "date": "2027-09-18",
+      "hebcalTitle": "Parashat Ki Tavo",
+      "parshas": [
+        "Ki Tavo"
+      ]
+    },
+    {
+      "date": "2027-09-25",
+      "hebcalTitle": "Parashat Nitzavim-Vayeilech",
+      "parshas": [
+        "Nitzavim",
+        "Vayelech"
+      ]
+    },
+    {
+      "date": "2027-10-09",
+      "hebcalTitle": "Parashat Ha’azinu",
+      "parshas": [
+        "Haazinu"
+      ]
+    },
+    {
+      "date": "2027-10-30",
+      "hebcalTitle": "Parashat Bereshit",
+      "parshas": [
+        "Bereishis"
+      ]
+    },
+    {
+      "date": "2027-11-06",
+      "hebcalTitle": "Parashat Noach",
+      "parshas": [
+        "Noach"
+      ]
+    },
+    {
+      "date": "2027-11-13",
+      "hebcalTitle": "Parashat Lech-Lecha",
+      "parshas": [
+        "Lech Lecha"
+      ]
+    },
+    {
+      "date": "2027-11-20",
+      "hebcalTitle": "Parashat Vayera",
+      "parshas": [
+        "Vayera"
+      ]
+    },
+    {
+      "date": "2027-11-27",
+      "hebcalTitle": "Parashat Chayei Sara",
+      "parshas": [
+        "Chayei Sara"
+      ]
+    },
+    {
+      "date": "2027-12-04",
+      "hebcalTitle": "Parashat Toldot",
+      "parshas": [
+        "Toldot"
+      ]
+    },
+    {
+      "date": "2027-12-11",
+      "hebcalTitle": "Parashat Vayetzei",
+      "parshas": [
+        "Vayetzei"
+      ]
+    },
+    {
+      "date": "2027-12-18",
+      "hebcalTitle": "Parashat Vayishlach",
+      "parshas": [
+        "Vayishlach"
+      ]
+    },
+    {
+      "date": "2027-12-25",
+      "hebcalTitle": "Parashat Vayeshev",
+      "parshas": [
+        "Vayeshev"
+      ]
     }
   ],
   "holidays": [
@@ -544,6 +917,131 @@
     },
     {
       "date": "2026-10-02",
+      "title": "Sukkot VII (Hoshana Raba)",
+      "category": "holiday"
+    },
+    {
+      "date": "2027-04-21",
+      "title": "Erev Pesach",
+      "category": "holiday"
+    },
+    {
+      "date": "2027-04-22",
+      "title": "Pesach I",
+      "category": "holiday"
+    },
+    {
+      "date": "2027-04-23",
+      "title": "Pesach II",
+      "category": "holiday"
+    },
+    {
+      "date": "2027-04-24",
+      "title": "Pesach III (CH’’M)",
+      "category": "holiday"
+    },
+    {
+      "date": "2027-04-25",
+      "title": "Pesach IV (CH’’M)",
+      "category": "holiday"
+    },
+    {
+      "date": "2027-04-26",
+      "title": "Pesach V (CH’’M)",
+      "category": "holiday"
+    },
+    {
+      "date": "2027-04-27",
+      "title": "Pesach VI (CH’’M)",
+      "category": "holiday"
+    },
+    {
+      "date": "2027-04-28",
+      "title": "Pesach VII",
+      "category": "holiday"
+    },
+    {
+      "date": "2027-04-29",
+      "title": "Pesach VIII",
+      "category": "holiday"
+    },
+    {
+      "date": "2027-05-21",
+      "title": "Pesach Sheni",
+      "category": "holiday"
+    },
+    {
+      "date": "2027-06-10",
+      "title": "Erev Shavuot",
+      "category": "holiday"
+    },
+    {
+      "date": "2027-06-11",
+      "title": "Shavuot I",
+      "category": "holiday"
+    },
+    {
+      "date": "2027-06-12",
+      "title": "Shavuot II",
+      "category": "holiday"
+    },
+    {
+      "date": "2027-09-03",
+      "title": "Rosh Hashana LaBehemot",
+      "category": "holiday"
+    },
+    {
+      "date": "2027-10-01",
+      "title": "Erev Rosh Hashana",
+      "category": "holiday"
+    },
+    {
+      "date": "2027-10-02",
+      "title": "Rosh Hashana 5788",
+      "category": "holiday"
+    },
+    {
+      "date": "2027-10-03",
+      "title": "Rosh Hashana II",
+      "category": "holiday"
+    },
+    {
+      "date": "2027-10-15",
+      "title": "Erev Sukkot",
+      "category": "holiday"
+    },
+    {
+      "date": "2027-10-16",
+      "title": "Sukkot I",
+      "category": "holiday"
+    },
+    {
+      "date": "2027-10-17",
+      "title": "Sukkot II",
+      "category": "holiday"
+    },
+    {
+      "date": "2027-10-18",
+      "title": "Sukkot III (CH’’M)",
+      "category": "holiday"
+    },
+    {
+      "date": "2027-10-19",
+      "title": "Sukkot IV (CH’’M)",
+      "category": "holiday"
+    },
+    {
+      "date": "2027-10-20",
+      "title": "Sukkot V (CH’’M)",
+      "category": "holiday"
+    },
+    {
+      "date": "2027-10-21",
+      "title": "Sukkot VI (CH’’M)",
+      "category": "holiday"
+    },
+    {
+      "date": "2027-10-22",
       "title": "Sukkot VII (Hoshana Raba)",
       "category": "holiday"
     }

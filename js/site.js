@@ -400,6 +400,14 @@
     });
   }
 
+  function formatWeekDate(iso) {
+    var parts = String(iso || "").split("-");
+    if (parts.length !== 3) return "";
+    var dt = new Date(Number(parts[0]), Number(parts[1]) - 1, Number(parts[2]));
+    if (isNaN(dt.getTime())) return "";
+    return dt.toLocaleDateString("en-US", { month: "long", day: "numeric", year: "numeric" });
+  }
+
   function initHome(pieces, projects, ui, site) {
     const week = pieces.find(function (p) { return p.thisWeek; });
     const mount = document.getElementById("this-week");
@@ -414,7 +422,18 @@
     }
     if (mount) {
       if (!week) {
-        mount.innerHTML = '<p class="muted">' + escapeHtml(ui.thisWeekEmpty || "[CONTENT PENDING]") + "</p>";
+        var featuredShabbat = window.DIBURIM_FEATURED_SHABBAT;
+        var parshaLine = featuredShabbat && featuredShabbat.parshas && featuredShabbat.parshas.length
+          ? featuredShabbat.parshas.join(" · ")
+          : "";
+        var when = featuredShabbat && featuredShabbat.date ? formatWeekDate(featuredShabbat.date) : "";
+        mount.innerHTML =
+          '<div class="week-copy">' +
+            '<p class="kicker">This week’s Torah</p>' +
+            (parshaLine ? "<h2>" + escapeHtml(parshaLine) + "</h2>" : "") +
+            '<p class="muted">' + escapeHtml(ui.thisWeekEmpty || "[CONTENT PENDING]") + "</p>" +
+            (when ? '<p class="meta-row"><span>' + escapeHtml(when) + "</span></p>" : "") +
+          "</div>";
       } else {
         const mins = readingMinutes(week.body);
         const weekAudio = hasAudio(week);

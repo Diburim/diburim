@@ -2,6 +2,7 @@
 Thumbs.db
 *.log
 _import/
+inbox/
 __pycache__/
 *.pyc
 scripts/commit-message.txt

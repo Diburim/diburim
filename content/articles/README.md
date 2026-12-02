@@ -33,6 +33,16 @@ When `body` is null, the piece page shows `[CONTENT PENDING]`.
 
 Register the piece in `data/catalog.json` with metadata only (no invented `excerpt`).
 
+## This week’s dvar and recording
+
+From the repo root:
+
+```bash
+python scripts/publish_weekly.py --serve
+```
+
+Open http://127.0.0.1:8766/ and add the Word file, the audio, or both for one Shabbat. Title and body come from the file you supply. A recording alone leaves the essay empty until a Word file is published for that same Shabbat.
+
 ## Bulk import from `.docx`
 
 Author `.docx` files can be staged under `_import/Diburim-writings/Diburim/` (not committed; see `.gitignore`), then:

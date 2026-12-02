@@ -12,13 +12,16 @@ ROOT = Path(__file__).resolve().parents[1]
 OUT = ROOT / "data" / "parsha-calendar.json"
 
 # NYC — common Diaspora default; edit geonameid in site config if you adopt Israel.
+# Keep the end date ahead of today so the home page can leave a past parsha.
+RANGE_START = "2025-10-01"
+RANGE_END = "2027-12-31"
 HEBCAL_URL = (
     "https://www.hebcal.com/hebcal/?v=1&cfg=json&s=on"
-    "&start=2025-10-01&end=2026-11-15&geo=geoname&geonameid=5128581"
+    f"&start={RANGE_START}&end={RANGE_END}&geo=geoname&geonameid=5128581"
 )
 HOLIDAY_URL = (
     "https://www.hebcal.com/hebcal/?v=1&cfg=json&maj=on&min=on"
-    "&start=2025-10-01&end=2026-11-15&geo=geoname&geonameid=5128581"
+    f"&start={RANGE_START}&end={RANGE_END}&geo=geoname&geonameid=5128581"
 )
 
 
@@ -53,13 +56,21 @@ TITLE_TO_PARSHA: dict[str, str] = {
     "tetzaveh": "Tetzaveh",
     "ki-tisa": "Ki Sisa",
     "vayakhel-pekudei": "Vayakhel-Pekudei",
+    "vayakhel": "Vayakhel-Pekudei",
+    "pekudei": "Vayakhel-Pekudei",
     "vayikra": "Vayikra",
     "tzav": "Tzav",
     "shmini": "Shmini",
     "tazria-metzora": "Tazria-Metzora",
+    "tazria": "Tazria-Metzora",
+    "metzora": "Tazria-Metzora",
     "achrei-mot-kedoshim": "Acharei Mot-Kedoshim",
+    "achrei-mot": "Acharei Mot-Kedoshim",
+    "kedoshim": "Acharei Mot-Kedoshim",
     "emor": "Emor",
     "behar-bechukotai": "Behar-Bechukotai",
+    "behar": "Behar-Bechukotai",
+    "bechukotai": "Behar-Bechukotai",
     "bamidbar": "Bamidbar",
     "nasso": "Nasso",
     "behaalotcha": "Behaaloscha",
@@ -108,17 +119,24 @@ def main() -> None:
     holiday_data = fetch(HOLIDAY_URL)
 
     readings: list[dict] = []
+    unmapped: list[str] = []
     for item in parsha_data.get("items", []):
         if item.get("category") != "parashat":
             continue
-        parshas = hebcal_title_to_parshas(item.get("title", ""))
+        title = item.get("title", "")
+        parshas = hebcal_title_to_parshas(title)
+        if not parshas:
+            unmapped.append(title)
         readings.append(
             {
                 "date": item["date"],
-                "hebcalTitle": item.get("title"),
+                "hebcalTitle": title,
                 "parshas": parshas,
             }
         )
+    if unmapped:
+        unique = sorted(set(unmapped))
+        raise SystemExit("Unmapped Hebcal parsha titles: " + ", ".join(unique))
 
     holidays: list[dict] = []
     for item in holiday_data.get("items", []):

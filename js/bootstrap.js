@@ -65,7 +65,7 @@
     return y + "-" + m + "-" + day;
   }
 
-  /** Parsha for the home hero: upcoming Shabbat (first reading with date >= today). */
+  /** Parsha for the home hero: the coming Shabbat (first reading dated today or later). */
   function findFeaturedShabbatReading(readings, todayIso) {
     if (!readings || !readings.length) return null;
     const sorted = readings.slice().sort(function (a, b) {
@@ -74,7 +74,7 @@
     for (var i = 0; i < sorted.length; i++) {
       if (sorted[i].date >= todayIso) return sorted[i];
     }
-    return sorted[sorted.length - 1];
+    return null;
   }
 
   function isWeeklyParshaPiece(p) {
@@ -88,20 +88,10 @@
   }
 
   function pickWeeklyPiece(pieces, parsha, shabbatDate) {
-    var candidates = pieces.filter(function (p) {
-      return p.parsha === parsha && isWeeklyParshaPiece(p);
+    var pool = pieces.filter(function (p) {
+      return p.parsha === parsha && isWeeklyParshaPiece(p) && p.date === shabbatDate;
     });
-    if (!candidates.length) return null;
-
-    var exact = candidates.filter(function (p) {
-      return p.date === shabbatDate;
-    });
-    var pool = exact.length
-      ? exact
-      : candidates.filter(function (p) {
-          return !p.date || p.date <= shabbatDate;
-        });
-    if (!pool.length) pool = candidates.slice();
+    if (!pool.length) return null;
 
     pool.sort(function (a, b) {
       var da = a.date || "";
@@ -119,18 +109,18 @@
     return pool[0] || null;
   }
 
-  function resolveThisWeekId(pieces, calendar, catalog) {
+  function resolveThisWeekId(pieces, calendar) {
     var readings = (calendar && calendar.readings) || [];
-    if (!readings.length) return catalog.thisWeekId || null;
+    if (!readings.length) return null;
     var row = findFeaturedShabbatReading(readings, localDateIso(new Date()));
-    if (!row || !row.parshas || !row.parshas.length) return catalog.thisWeekId || null;
+    if (!row || !row.parshas || !row.parshas.length) return null;
 
     var shabbatDate = row.date;
     for (var i = 0; i < row.parshas.length; i++) {
       var pick = pickWeeklyPiece(pieces, row.parshas[i], shabbatDate);
       if (pick) return pick.id;
     }
-    return catalog.thisWeekId || null;
+    return null;
   }
 
   async function bootstrap() {
@@ -164,19 +154,26 @@
     try {
       calendar = await fetchJson("data/parsha-calendar.json");
     } catch (e) {
-      console.warn("Parsha calendar unavailable; this-week falls back to catalog.thisWeekId.", e);
+      console.warn("Parsha calendar unavailable; this week stays empty unless catalog.thisWeekMode is manual.", e);
     }
 
     window.DIBURIM_SITE = site;
     window.DIBURIM_UI = ui;
 
     const pieces = catalog.pieces || [];
+    var featured = findFeaturedShabbatReading((calendar && calendar.readings) || [], localDateIso(new Date()));
+    window.DIBURIM_FEATURED_SHABBAT = featured
+      ? {
+          date: featured.date,
+          parshas: (featured.parshas || []).slice(),
+          hebcalTitle: featured.hebcalTitle || "",
+        }
+      : null;
     var weekMode = catalog.thisWeekMode || "auto";
     var weekId =
       weekMode === "manual" && catalog.thisWeekId
         ? catalog.thisWeekId
-        : resolveThisWeekId(pieces, calendar, catalog);
-    if (!weekId && catalog.thisWeekId) weekId = catalog.thisWeekId;
+        : resolveThisWeekId(pieces, calendar);
 
     pieces.forEach(function (p) {
       p.thisWeek = weekId && p.id === weekId;

@@ -15,10 +15,39 @@ Torah library site for **Rabbi Binyamin Goldberg** — static GitHub Pages.
 ## Adding a published piece
 
 1. Add metadata to `data/catalog.json` (no invented `excerpt` unless approved).
-2. Weekly hero: default `"thisWeekMode": "auto"` uses the **upcoming** Shabbat’s parsha from `data/parsha-calendar.json` (falls back to an older edition with the same `parsha` when needed). Set `"thisWeekMode": "manual"` and `"thisWeekId"` to pin a piece.
+2. Weekly hero: `"thisWeekMode": "auto"` uses the coming Shabbat in `data/parsha-calendar.json`. The home page shows a piece only when that piece’s `date` is that Shabbat. An older edition of the same parsha stays in the library. Set `"thisWeekMode": "manual"` and `"thisWeekId"` to pin a piece.
 3. Add `content/articles/{id}.json` with `{ "body": "..." }` or `null` until ready.
 
 See `content/articles/README.md`.
+
+## This week’s dvar and audio
+
+Double-click **`Publish Weekly Dvar.bat`** in this folder. It opens the upload page and leaves a window open. Close that window when you are finished.
+
+From Git Bash, the same launch is:
+
+```bash
+python scripts/publish_weekly.py --serve
+```
+
+Choose the Shabbat, add the Word essay, the recording, or both, check the detected title, then publish. The essay text is taken from the Word file. The page does not write a dvar.
+
+The same step from the command line, preview first:
+
+```bash
+python scripts/publish_weekly.py --docx path/to/essay.docx --audio path/to/recording.m4a
+python scripts/publish_weekly.py --docx path/to/essay.docx --audio path/to/recording.m4a --apply
+```
+
+Or drop one `.docx`, one audio file (`.m4a`, `.mp3`, `.wav`, `.aac`, `.mp4`), and an optional `.pdf` into `inbox/weekly/`, then run `python scripts/publish_weekly.py --inbox` (add `--apply` to write).
+
+Publishing updates `content/articles/{id}.json`, `data/catalog.json`, and `assets/`. Commit and push when you want it on diburim.org. The home page features that piece when its Shabbat is the coming one.
+
+Refresh Shabbat dates when the list no longer includes the week you need:
+
+```bash
+python scripts/fetch_parsha_calendar.py
+```
 
 ## Approved site copy
 
