@@ -244,8 +244,8 @@
       "categories": [
         "torah"
       ],
-      "date": "2026-12-05",
-      "dateDisplay": "December 5, 2026"
+      "date": "2025-12-13",
+      "dateDisplay": "December 13, 2025"
     },
     {
       "id": "vayetzei",
@@ -1370,6 +1370,171 @@
       "categories": [
         "torah"
       ]
+    },
+    {
+      "id": "vayeshev-chanukah-being-lamplighters",
+      "title": "Parshas Vayeshev · Chanukah · Being Lamplighters",
+      "kind": "parsha",
+      "series": "Weekly Torah",
+      "parsha": "Vayeshev",
+      "sefer": "Bereishis",
+      "categories": [
+        "torah"
+      ],
+      "date": "2026-12-05",
+      "dateDisplay": "December 5, 2026"
+    },
+    {
+      "id": "hilchos-chanukah-670",
+      "title": "Hilchos Chanukah – Siman 670",
+      "kind": "study-guide",
+      "series": "Hilchos Chanukah",
+      "project": "halachah",
+      "sefer": "Halachah",
+      "siman": 670,
+      "chelek": "OC",
+      "categories": [
+        "halacha",
+        "torah"
+      ],
+      "topics": [
+        "Hilchos Chanukah",
+        "Chanukah",
+        "Orach Chaim"
+      ],
+      "hebrewTitle": "אורח חיים סימן תר״ע· הלכות חנוכה",
+      "nextId": "hilchos-chanukah-671"
+    },
+    {
+      "id": "hilchos-chanukah-671",
+      "title": "Hilchos Chanukah – Siman 671",
+      "kind": "study-guide",
+      "series": "Hilchos Chanukah",
+      "project": "halachah",
+      "sefer": "Halachah",
+      "siman": 671,
+      "chelek": "OC",
+      "categories": [
+        "halacha",
+        "torah"
+      ],
+      "topics": [
+        "Hilchos Chanukah",
+        "Chanukah",
+        "Orach Chaim"
+      ],
+      "hebrewTitle": "אורח חיים סימן תרע״א· הלכות חנוכה",
+      "prevId": "hilchos-chanukah-670",
+      "nextId": "hilchos-chanukah-672"
+    },
+    {
+      "id": "hilchos-chanukah-672",
+      "title": "Hilchos Chanukah – Siman 672",
+      "kind": "study-guide",
+      "series": "Hilchos Chanukah",
+      "project": "halachah",
+      "sefer": "Halachah",
+      "siman": 672,
+      "chelek": "OC",
+      "categories": [
+        "halacha",
+        "torah"
+      ],
+      "topics": [
+        "Hilchos Chanukah",
+        "Chanukah",
+        "Orach Chaim"
+      ],
+      "hebrewTitle": "אורח חיים סימן תרע״ב· הלכות חנוכה",
+      "prevId": "hilchos-chanukah-671",
+      "nextId": "hilchos-chanukah-673"
+    },
+    {
+      "id": "hilchos-chanukah-673",
+      "title": "Hilchos Chanukah – Siman 673",
+      "kind": "study-guide",
+      "series": "Hilchos Chanukah",
+      "project": "halachah",
+      "sefer": "Halachah",
+      "siman": 673,
+      "chelek": "OC",
+      "categories": [
+        "halacha",
+        "torah"
+      ],
+      "topics": [
+        "Hilchos Chanukah",
+        "Chanukah",
+        "Orach Chaim"
+      ],
+      "hebrewTitle": "אורח חיים סימן תרע״ג· הלכות חנוכה",
+      "prevId": "hilchos-chanukah-672",
+      "nextId": "hilchos-chanukah-674"
+    },
+    {
+      "id": "hilchos-chanukah-674",
+      "title": "Hilchos Chanukah – Siman 674",
+      "kind": "study-guide",
+      "series": "Hilchos Chanukah",
+      "project": "halachah",
+      "sefer": "Halachah",
+      "siman": 674,
+      "chelek": "OC",
+      "categories": [
+        "halacha",
+        "torah"
+      ],
+      "topics": [
+        "Hilchos Chanukah",
+        "Chanukah",
+        "Orach Chaim"
+      ],
+      "hebrewTitle": "אורח חיים סימן תרע״ד· הלכות חנוכה",
+      "prevId": "hilchos-chanukah-673",
+      "nextId": "hilchos-chanukah-675"
+    },
+    {
+      "id": "hilchos-chanukah-675",
+      "title": "Hilchos Chanukah – Siman 675",
+      "kind": "study-guide",
+      "series": "Hilchos Chanukah",
+      "project": "halachah",
+      "sefer": "Halachah",
+      "siman": 675,
+      "chelek": "OC",
+      "categories": [
+        "halacha",
+        "torah"
+      ],
+      "topics": [
+        "Hilchos Chanukah",
+        "Chanukah",
+        "Orach Chaim"
+      ],
+      "hebrewTitle": "אורח חיים סימן תרע״ה· הלכות חנוכה",
+      "prevId": "hilchos-chanukah-674",
+      "nextId": "hilchos-chanukah-676"
+    },
+    {
+      "id": "hilchos-chanukah-676",
+      "title": "Hilchos Chanukah – Siman 676",
+      "kind": "study-guide",
+      "series": "Hilchos Chanukah",
+      "project": "halachah",
+      "sefer": "Halachah",
+      "siman": 676,
+      "chelek": "OC",
+      "categories": [
+        "halacha",
+        "torah"
+      ],
+      "topics": [
+        "Hilchos Chanukah",
+        "Chanukah",
+        "Orach Chaim"
+      ],
+      "hebrewTitle": "אורח חיים סימן תרע״ו· הלכות חנוכה",
+      "prevId": "hilchos-chanukah-675"
     }
   ],
   "calendarSource": "data/parsha-calendar.json"

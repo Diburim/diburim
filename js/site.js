@@ -195,9 +195,12 @@
     } else if (piece.body) {
       temp.innerHTML = piece.body;
     } else if (pdfUrl) {
+      var pdfNote = piece.kind === "study-guide"
+        ? "Study guide (PDF). Use the viewer below or download for printing."
+        : "The piece is in the PDF. Use the viewer below or download it.";
       temp.innerHTML =
         '<div class="pdf-study-guide">' +
-          '<p class="muted">Study guide (PDF). Use the viewer below or download for printing.</p>' +
+          '<p class="muted">' + escapeHtml(pdfNote) + "</p>" +
           '<p><a class="btn btn-navy" href="' + escapeHtml(pdfUrl) + '" download target="_blank" rel="noopener">Download PDF</a></p>' +
           '<iframe class="pdf-frame" title="' + escapeHtml(piece.title) + '" src="' + escapeHtml(pdfUrl) + '"></iframe>' +
         "</div>";
@@ -448,7 +451,7 @@
               '<h2>' + escapeHtml(week.title || "") + "</h2>" +
               (week.hebrewTitle ? '<p class="week-he hebrew" lang="he">' + escapeHtml(week.hebrewTitle) + "</p>" : "") +
               (week.excerpt ? "<p>" + escapeHtml(week.excerpt) + "</p>" : "") +
-              (!hasEssay && weekAudio && ui.thisWeekAudioOnly ? '<p class="muted">' + escapeHtml(ui.thisWeekAudioOnly) + "</p>" : "") +
+              (!hasEssay && !hasPdf && weekAudio && ui.thisWeekAudioOnly ? '<p class="muted">' + escapeHtml(ui.thisWeekAudioOnly) + "</p>" : "") +
               '<p class="meta-row" data-week-meta>' +
                 [week.parsha, week.occasion || week.dateDisplay, mins ? mins + " min read" : "", weekAudio && !hasEssay ? "Audio" : ""].filter(Boolean).map(function (bit, i) {
                   return (i ? '<span class="dot"></span>' : "") + "<span>" + escapeHtml(bit) + "</span>";

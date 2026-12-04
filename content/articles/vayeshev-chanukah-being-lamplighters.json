@@ -1,0 +1,19 @@
+{
+  "body": null,
+  "bodyFormat": "html",
+  "pdf": "assets/parsha/vayeshev-chanukah-being-lamplighters.pdf",
+  "printSource": "Parshas_Vayeshev_Chanukah_Being_Lamplighters.pdf",
+  "audio": "assets/audio/parsha/vayeshev-chanukah-being-lamplighters.mp4",
+  "catalog": {
+    "title": "Parshas Vayeshev · Chanukah · Being Lamplighters",
+    "kind": "parsha",
+    "series": "Weekly Torah",
+    "parsha": "Vayeshev",
+    "sefer": "Bereishis",
+    "categories": [
+      "torah"
+    ],
+    "date": "2026-12-05",
+    "dateDisplay": "December 5, 2026"
+  }
+}
