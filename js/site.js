@@ -278,6 +278,39 @@
     return bits.join(" · ");
   }
 
+  var STUDY_GUIDE_SHELVES = [
+    { title: "Hilchos Shabbos", series: "Hilchos Shabbos" },
+    { title: "Hilchos Chanukah", series: "Hilchos Chanukah" },
+    { title: "Other chaggim", series: null, rest: true },
+    { title: "Seder HaYom", series: "Seder HaYom" }
+  ];
+
+  function studyGuideShelves(pieces) {
+    var guides = pieces.filter(function (p) { return p.kind === "study-guide"; });
+    var named = {};
+    STUDY_GUIDE_SHELVES.forEach(function (shelf) {
+      if (shelf.series) named[shelf.series] = true;
+    });
+    return STUDY_GUIDE_SHELVES.map(function (shelf) {
+      var rows = guides.filter(function (p) {
+        if (shelf.rest) return !named[p.series];
+        return p.series === shelf.series;
+      });
+      rows.sort(function (a, b) { return (a.siman || 0) - (b.siman || 0); });
+      return { title: shelf.title, pieces: rows };
+    });
+  }
+
+  function renderStudyGuideShelves(pieces, ui) {
+    var pending = ui.contentPending || "[CONTENT PENDING]";
+    return studyGuideShelves(pieces).map(function (shelf) {
+      var body = shelf.pieces.length
+        ? '<div class="index-list">' + shelf.pieces.map(editorialCard).join("") + "</div>"
+        : '<p class="muted">' + escapeHtml(pending) + "</p>";
+      return '<section class="study-shelf"><h2>' + escapeHtml(shelf.title) + "</h2>" + body + "</section>";
+    }).join("");
+  }
+
   function editorialCard(p) {
     return (
       '<article class="index-entry">' +
@@ -653,6 +686,11 @@
         }
       }
       meta.textContent = list.length + (list.length === 1 ? " piece" : " pieces");
+      var groupGuides = !state.q && (state.browse === "halacha" || state.category === "halacha" || state.sefer === "Halachah");
+      if (groupGuides) {
+        results.innerHTML = renderStudyGuideShelves(list, ui);
+        return;
+      }
       if (!list.length) {
         let msg = ui.libraryEmpty || "[CONTENT PENDING]";
         if (!pieces.length && window.DIBURIM_BOOTSTRAP_ERROR === "catalog-empty") {
@@ -919,11 +957,13 @@
       (project.status ? '<p class="kicker">' + escapeHtml(project.status) + "</p>" : "") +
       "<h1>" + escapeHtml(project.title) + "</h1>" +
       (project.hebrew ? '<p class="piece-he hebrew" lang="he">' + escapeHtml(project.hebrew) + "</p>" : "") +
-      (project.body ? '<div class="piece-body">' + project.body + "</div>" : "<p class=\"muted\">" + escapeHtml(ui.contentPending || "[CONTENT PENDING]") + "</p>") +
+      (project.body ? '<div class="piece-body">' + project.body + "</div>" : (project.id === "halachah" ? "" : "<p class=\"muted\">" + escapeHtml(ui.contentPending || "[CONTENT PENDING]") + "</p>")) +
       (project.id === "shulchan-aruch"
         ? '<div class="actions">' + shulchanActionButtons(cfg, ui, { hubLink: true }) + "</div>"
         : (project.href ? '<p><a class="btn btn-navy" href="' + escapeHtml(project.href) + '">Open</a></p>' : "")) +
-      (linked.length ? '<h2>Published pieces</h2><div class="index-list">' + linked.map(editorialCard).join("") + "</div>" : "");
+      (project.id === "halachah"
+        ? renderStudyGuideShelves(linked, ui)
+        : (linked.length ? '<h2>Published pieces</h2><div class="index-list">' + linked.map(editorialCard).join("") + "</div>" : ""));
   }
 
   function initSearch(pieces, ui) {

@@ -514,6 +514,8 @@ p { margin: 0 0 0.9em; }
 .explore-card span { color: var(--muted); font-size: 0.86rem; }
 .icon-line { width: 1.6rem; height: 1.6rem; color: var(--muted); }
 
+.study-shelf { margin-top: 2.2rem; }
+.study-shelf h2 { margin: 0 0 0.35rem; font-size: 1.65rem; }
 .index-list { display: flex; flex-direction: column; gap: 0; }
 .index-entry {
   padding: 1.35rem 0;
