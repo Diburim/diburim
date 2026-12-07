@@ -327,6 +327,9 @@
         return p.series === shelf.series;
       });
       rows.sort(function (a, b) {
+        var leadA = a.lead ? 0 : 1;
+        var leadB = b.lead ? 0 : 1;
+        if (leadA !== leadB) return leadA - leadB;
         if (!a.siman && b.siman) return 1;
         if (a.siman && !b.siman) return -1;
         return (a.siman || 0) - (b.siman || 0);

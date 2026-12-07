@@ -722,7 +722,8 @@
       ],
       "hebrewTitle": "אורח חיים סימן רמ״ב· הלכות שבת",
       "nextId": "hilchos-shabbos-243",
-      "simanTitle": "Kavod Shabbos"
+      "simanTitle": "Kavod Shabbos",
+      "prevId": "hilchos-shabbos-introduction"
     },
     {
       "id": "hilchos-shabbos-243",
@@ -1361,7 +1362,8 @@
       ],
       "hebrewTitle": "אורח חיים סימן רס״ו· הלכות שבת",
       "prevId": "hilchos-shabbos-265",
-      "simanTitle": "One Overtaken by Shabbos on the Road"
+      "simanTitle": "One Overtaken by Shabbos on the Road",
+      "nextId": "hilchos-shabbos-267"
     },
     {
       "id": "hilchos-shabbos-255",
@@ -1783,6 +1785,119 @@
       ],
       "date": "2026-12-12",
       "dateDisplay": "December 12, 2026"
+    },
+    {
+      "id": "hilchos-shabbos-introduction",
+      "kind": "study-guide",
+      "series": "Hilchos Shabbos",
+      "project": "halachah",
+      "sefer": "Halachah",
+      "chelek": "OC",
+      "categories": [
+        "halacha",
+        "torah"
+      ],
+      "topics": [
+        "Hilchos Shabbos",
+        "Shabbos",
+        "Orach Chaim"
+      ],
+      "title": "Hilchos Shabbos – Introduction",
+      "lead": true,
+      "simanTitle": "Introduction",
+      "hebrewTitle": "מבוא· הלכות שבת",
+      "nextId": "hilchos-shabbos-242"
+    },
+    {
+      "id": "hilchos-shabbos-267",
+      "kind": "study-guide",
+      "series": "Hilchos Shabbos",
+      "project": "halachah",
+      "sefer": "Halachah",
+      "chelek": "OC",
+      "categories": [
+        "halacha",
+        "torah"
+      ],
+      "topics": [
+        "Hilchos Shabbos",
+        "Shabbos",
+        "Orach Chaim"
+      ],
+      "title": "Hilchos Shabbos Shiur 26 – Siman 267",
+      "siman": 267,
+      "simanTitle": "The Tefilla on Erev Shabbos",
+      "hebrewTitle": "אורח חיים סימן רס״ז· הלכות שבת",
+      "prevId": "hilchos-shabbos-266",
+      "nextId": "hilchos-shabbos-268"
+    },
+    {
+      "id": "hilchos-shabbos-268",
+      "kind": "study-guide",
+      "series": "Hilchos Shabbos",
+      "project": "halachah",
+      "sefer": "Halachah",
+      "chelek": "OC",
+      "categories": [
+        "halacha",
+        "torah"
+      ],
+      "topics": [
+        "Hilchos Shabbos",
+        "Shabbos",
+        "Orach Chaim"
+      ],
+      "title": "Hilchos Shabbos Shiur 27 – Siman 268",
+      "siman": 268,
+      "simanTitle": "One Who Erred in the Shabbos Tefilla",
+      "hebrewTitle": "אורח חיים סימן רס״ח· הלכות שבת",
+      "prevId": "hilchos-shabbos-267",
+      "nextId": "hilchos-shabbos-269"
+    },
+    {
+      "id": "hilchos-shabbos-269",
+      "kind": "study-guide",
+      "series": "Hilchos Shabbos",
+      "project": "halachah",
+      "sefer": "Halachah",
+      "chelek": "OC",
+      "categories": [
+        "halacha",
+        "torah"
+      ],
+      "topics": [
+        "Hilchos Shabbos",
+        "Shabbos",
+        "Orach Chaim"
+      ],
+      "title": "Hilchos Shabbos Shiur 28 – Siman 269",
+      "siman": 269,
+      "simanTitle": "Kiddush in Shul",
+      "hebrewTitle": "אורח חיים סימן רס״ט· הלכות שבת",
+      "prevId": "hilchos-shabbos-268",
+      "nextId": "hilchos-shabbos-270"
+    },
+    {
+      "id": "hilchos-shabbos-270",
+      "kind": "study-guide",
+      "series": "Hilchos Shabbos",
+      "project": "halachah",
+      "sefer": "Halachah",
+      "chelek": "OC",
+      "categories": [
+        "halacha",
+        "torah"
+      ],
+      "topics": [
+        "Hilchos Shabbos",
+        "Shabbos",
+        "Orach Chaim"
+      ],
+      "title": "Hilchos Shabbos Shiur 29 – Siman 270",
+      "siman": 270,
+      "simanTitle": "Saying Bameh Madlikin",
+      "hebrewTitle": "אורח חיים סימן ר״ע· הלכות שבת",
+      "prevId": "hilchos-shabbos-269"
     }
   ],
   "calendarSource": "data/parsha-calendar.json"
