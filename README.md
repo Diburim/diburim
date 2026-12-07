@@ -15,7 +15,7 @@ Torah library site for **Rabbi Binyamin Goldberg** — static GitHub Pages.
 ## Adding a published piece
 
 1. Add metadata to `data/catalog.json` (no invented `excerpt` unless approved).
-2. Weekly hero: `"thisWeekMode": "auto"` uses the coming Shabbat in `data/parsha-calendar.json`. The home page shows a piece only when that piece’s `date` is that Shabbat. An older edition of the same parsha stays in the library. Set `"thisWeekMode": "manual"` and `"thisWeekId"` to pin a piece.
+2. Weekly hero: `"thisWeekMode": "auto"` uses the coming Shabbat in `data/parsha-calendar.json`. The home page shows the piece dated for that Shabbat. Until that edition exists, it shows the latest earlier piece for the same parsha, still dated as that earlier Shabbat. Set `"thisWeekMode": "manual"` and `"thisWeekId"` to pin a piece.
 3. Add `content/articles/{id}.json` with `{ "body": "..." }` or `null` until ready.
 
 See `content/articles/README.md`.

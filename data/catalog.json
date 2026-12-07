@@ -721,7 +721,8 @@
         "Orach Chaim"
       ],
       "hebrewTitle": "אורח חיים סימן רמ״ב· הלכות שבת",
-      "nextId": "hilchos-shabbos-243"
+      "nextId": "hilchos-shabbos-243",
+      "simanTitle": "Kavod Shabbos"
     },
     {
       "id": "hilchos-shabbos-243",
@@ -743,7 +744,8 @@
       ],
       "hebrewTitle": "אורח חיים סימן רמ״ג· הלכות שבת",
       "prevId": "hilchos-shabbos-242",
-      "nextId": "hilchos-shabbos-244"
+      "nextId": "hilchos-shabbos-244",
+      "simanTitle": "Renting a Bathhouse or Field"
     },
     {
       "id": "hilchos-shabbos-244",
@@ -765,7 +767,8 @@
       ],
       "hebrewTitle": "אורח חיים סימן רמ״ד· הלכות שבת",
       "prevId": "hilchos-shabbos-243",
-      "nextId": "hilchos-shabbos-245"
+      "nextId": "hilchos-shabbos-245",
+      "simanTitle": "Work by a Contractor"
     },
     {
       "id": "hilchos-shabbos-245",
@@ -787,7 +790,8 @@
       ],
       "hebrewTitle": "אורח חיים סימן רמ״ה· הלכות שבת",
       "prevId": "hilchos-shabbos-244",
-      "nextId": "hilchos-shabbos-246"
+      "nextId": "hilchos-shabbos-246",
+      "simanTitle": "Partnership with a Non‑Jew"
     },
     {
       "id": "hilchos-shabbos-246",
@@ -809,7 +813,8 @@
       ],
       "hebrewTitle": "אורח חיים סימן רמ״ו· הלכות שבת",
       "prevId": "hilchos-shabbos-245",
-      "nextId": "hilchos-shabbos-247"
+      "nextId": "hilchos-shabbos-247",
+      "simanTitle": "Lending and Renting to a Non‑Jew"
     },
     {
       "id": "hilchos-shabbos-247",
@@ -831,7 +836,8 @@
       ],
       "hebrewTitle": "אורח חיים סימן רמ״ז· הלכות שבת",
       "prevId": "hilchos-shabbos-246",
-      "nextId": "hilchos-shabbos-248"
+      "nextId": "hilchos-shabbos-248",
+      "simanTitle": "Sending Letters with a Non‑Jew"
     },
     {
       "id": "hilchos-shabbos-248",
@@ -853,7 +859,8 @@
       ],
       "hebrewTitle": "אורח חיים סימן רמ״ח· הלכות שבת",
       "prevId": "hilchos-shabbos-247",
-      "nextId": "hilchos-shabbos-249"
+      "nextId": "hilchos-shabbos-249",
+      "simanTitle": "Setting Sail Before Shabbos"
     },
     {
       "id": "hilchos-shabbos-249",
@@ -875,7 +882,8 @@
       ],
       "hebrewTitle": "אורח חיים סימן רמ״ט· הלכות שבת",
       "prevId": "hilchos-shabbos-248",
-      "nextId": "hilchos-shabbos-250"
+      "nextId": "hilchos-shabbos-250",
+      "simanTitle": "Erev Shabbos"
     },
     {
       "id": "hilchos-shabbos-250",
@@ -897,7 +905,8 @@
       ],
       "hebrewTitle": "אורח חיים סימן ר״נ· הלכות שבת",
       "prevId": "hilchos-shabbos-249",
-      "nextId": "hilchos-shabbos-251"
+      "nextId": "hilchos-shabbos-251",
+      "simanTitle": "Preparing for Shabbos"
     },
     {
       "id": "hilchos-shabbos-251",
@@ -919,7 +928,8 @@
       ],
       "hebrewTitle": "אורח חיים סימן רנ״א· הלכות שבת",
       "prevId": "hilchos-shabbos-250",
-      "nextId": "hilchos-shabbos-252"
+      "nextId": "hilchos-shabbos-252",
+      "simanTitle": "Melacha on Erev Shabbos Afternoon"
     },
     {
       "id": "bereishis",
@@ -1052,7 +1062,8 @@
       ],
       "hebrewTitle": "אורח חיים סימן רנ״ב· הלכות שבת",
       "prevId": "hilchos-shabbos-251",
-      "nextId": "hilchos-shabbos-253"
+      "nextId": "hilchos-shabbos-253",
+      "simanTitle": "Melacha Begun Before Shabbos"
     },
     {
       "id": "hilchos-shabbos-253",
@@ -1074,7 +1085,8 @@
       ],
       "hebrewTitle": "אורח חיים סימן רנ״ג· הלכות שבת",
       "prevId": "hilchos-shabbos-252",
-      "nextId": "hilchos-shabbos-254"
+      "nextId": "hilchos-shabbos-254",
+      "simanTitle": "Leaving and Returning Food on the Fire"
     },
     {
       "id": "hilchos-shabbos-254",
@@ -1096,7 +1108,8 @@
       ],
       "hebrewTitle": "אורח חיים סימן רנ״ד· הלכות שבת",
       "prevId": "hilchos-shabbos-253",
-      "nextId": "hilchos-shabbos-255"
+      "nextId": "hilchos-shabbos-255",
+      "simanTitle": "Roasting and Baking Close to Dark"
     },
     {
       "id": "hilchos-shabbos-256",
@@ -1118,7 +1131,8 @@
       ],
       "hebrewTitle": "אורח חיים סימן רנ״ו· הלכות שבת",
       "prevId": "hilchos-shabbos-255",
-      "nextId": "hilchos-shabbos-257"
+      "nextId": "hilchos-shabbos-257",
+      "simanTitle": "The Erev Shabbos Announcement"
     },
     {
       "id": "hilchos-shabbos-257",
@@ -1140,7 +1154,8 @@
       ],
       "hebrewTitle": "אורח חיים סימן רנ״ז· הלכות שבת",
       "prevId": "hilchos-shabbos-256",
-      "nextId": "hilchos-shabbos-258"
+      "nextId": "hilchos-shabbos-258",
+      "simanTitle": "Hatmana – Burying Hot Food"
     },
     {
       "id": "hilchos-shabbos-258",
@@ -1162,7 +1177,8 @@
       ],
       "hebrewTitle": "אורח חיים סימן רנ״ח· הלכות שבת",
       "prevId": "hilchos-shabbos-257",
-      "nextId": "hilchos-shabbos-259"
+      "nextId": "hilchos-shabbos-259",
+      "simanTitle": "A Cold Item on a Hot Pot"
     },
     {
       "id": "hilchos-shabbos-259",
@@ -1184,7 +1200,8 @@
       ],
       "hebrewTitle": "אורח חיים סימן רנ״ט· הלכות שבת",
       "prevId": "hilchos-shabbos-258",
-      "nextId": "hilchos-shabbos-260"
+      "nextId": "hilchos-shabbos-260",
+      "simanTitle": "Moving the Covering; Opening the Sealed Oven"
     },
     {
       "id": "hilchos-shabbos-260",
@@ -1206,7 +1223,8 @@
       ],
       "hebrewTitle": "אורח חיים סימן ר״ס· הלכות שבת",
       "prevId": "hilchos-shabbos-259",
-      "nextId": "hilchos-shabbos-261"
+      "nextId": "hilchos-shabbos-261",
+      "simanTitle": "Washing and Preparing Oneself for Shabbos"
     },
     {
       "id": "hilchos-shabbos-261",
@@ -1228,7 +1246,8 @@
       ],
       "hebrewTitle": "אורח חיים סימן רס״א· הלכות שבת",
       "prevId": "hilchos-shabbos-260",
-      "nextId": "hilchos-shabbos-262"
+      "nextId": "hilchos-shabbos-262",
+      "simanTitle": "Bein Hashmashos and Tosefes Shabbos"
     },
     {
       "id": "hilchos-shabbos-262",
@@ -1250,7 +1269,8 @@
       ],
       "hebrewTitle": "אורח חיים סימן רס״ב· הלכות שבת",
       "prevId": "hilchos-shabbos-261",
-      "nextId": "hilchos-shabbos-263"
+      "nextId": "hilchos-shabbos-263",
+      "simanTitle": "A Set Table and Clean Clothing"
     },
     {
       "id": "hilchos-shabbos-263",
@@ -1272,7 +1292,8 @@
       ],
       "hebrewTitle": "אורח חיים סימן רס״ג· הלכות שבת",
       "prevId": "hilchos-shabbos-262",
-      "nextId": "hilchos-shabbos-264"
+      "nextId": "hilchos-shabbos-264",
+      "simanTitle": "The Shabbos Lamp, Its Beracha, and Accepting Shabbos Early"
     },
     {
       "id": "hilchos-shabbos-264",
@@ -1294,7 +1315,8 @@
       ],
       "hebrewTitle": "אורח חיים סימן רס״ד· הלכות שבת",
       "prevId": "hilchos-shabbos-263",
-      "nextId": "hilchos-shabbos-265"
+      "nextId": "hilchos-shabbos-265",
+      "simanTitle": "Wicks and Oils for the Shabbos Lamp"
     },
     {
       "id": "hilchos-shabbos-265",
@@ -1316,7 +1338,8 @@
       ],
       "hebrewTitle": "אורח חיים סימן רס״ה· הלכות שבת",
       "prevId": "hilchos-shabbos-264",
-      "nextId": "hilchos-shabbos-266"
+      "nextId": "hilchos-shabbos-266",
+      "simanTitle": "Vessels Placed Under the Lamp"
     },
     {
       "id": "hilchos-shabbos-266",
@@ -1337,7 +1360,8 @@
         "Orach Chaim"
       ],
       "hebrewTitle": "אורח חיים סימן רס״ו· הלכות שבת",
-      "prevId": "hilchos-shabbos-265"
+      "prevId": "hilchos-shabbos-265",
+      "simanTitle": "One Overtaken by Shabbos on the Road"
     },
     {
       "id": "hilchos-shabbos-255",
@@ -1359,7 +1383,8 @@
       ],
       "hebrewTitle": "אורח חיים סימן רנ״ה· הלכות שבת",
       "prevId": "hilchos-shabbos-254",
-      "nextId": "hilchos-shabbos-256"
+      "nextId": "hilchos-shabbos-256",
+      "simanTitle": "Lighting a Fire Before Shabbos"
     },
     {
       "id": "sukkot-story",
@@ -1403,7 +1428,8 @@
         "Orach Chaim"
       ],
       "hebrewTitle": "אורח חיים סימן תר״ע· הלכות חנוכה",
-      "nextId": "hilchos-chanukah-671"
+      "nextId": "hilchos-chanukah-671",
+      "simanTitle": "The Days of Chanuka"
     },
     {
       "id": "hilchos-chanukah-671",
@@ -1425,7 +1451,8 @@
       ],
       "hebrewTitle": "אורח חיים סימן תרע״א· הלכות חנוכה",
       "prevId": "hilchos-chanukah-670",
-      "nextId": "hilchos-chanukah-672"
+      "nextId": "hilchos-chanukah-672",
+      "simanTitle": "How the Chanuka Lights Are Lit, and Where"
     },
     {
       "id": "hilchos-chanukah-672",
@@ -1447,7 +1474,8 @@
       ],
       "hebrewTitle": "אורח חיים סימן תרע״ב· הלכות חנוכה",
       "prevId": "hilchos-chanukah-671",
-      "nextId": "hilchos-chanukah-673"
+      "nextId": "hilchos-chanukah-673",
+      "simanTitle": "The Time for Lighting"
     },
     {
       "id": "hilchos-chanukah-673",
@@ -1469,7 +1497,8 @@
       ],
       "hebrewTitle": "אורח חיים סימן תרע״ג· הלכות חנוכה",
       "prevId": "hilchos-chanukah-672",
-      "nextId": "hilchos-chanukah-674"
+      "nextId": "hilchos-chanukah-674",
+      "simanTitle": "Oils and Wicks Fit for Chanuka"
     },
     {
       "id": "hilchos-chanukah-674",
@@ -1491,7 +1520,8 @@
       ],
       "hebrewTitle": "אורח חיים סימן תרע״ד· הלכות חנוכה",
       "prevId": "hilchos-chanukah-673",
-      "nextId": "hilchos-chanukah-675"
+      "nextId": "hilchos-chanukah-675",
+      "simanTitle": "Lighting One Light from Another"
     },
     {
       "id": "hilchos-chanukah-675",
@@ -1513,7 +1543,8 @@
       ],
       "hebrewTitle": "אורח חיים סימן תרע״ה· הלכות חנוכה",
       "prevId": "hilchos-chanukah-674",
-      "nextId": "hilchos-chanukah-676"
+      "nextId": "hilchos-chanukah-676",
+      "simanTitle": "The Lighting Makes the Mitzva"
     },
     {
       "id": "hilchos-chanukah-676",
@@ -1534,7 +1565,224 @@
         "Orach Chaim"
       ],
       "hebrewTitle": "אורח חיים סימן תרע״ו· הלכות חנוכה",
-      "prevId": "hilchos-chanukah-675"
+      "prevId": "hilchos-chanukah-675",
+      "simanTitle": "The Order of the Berachos and the Lighting",
+      "nextId": "hilchos-chanukah-677"
+    },
+    {
+      "id": "hilchos-chanukah-677",
+      "kind": "study-guide",
+      "series": "Hilchos Chanukah",
+      "project": "halachah",
+      "sefer": "Halachah",
+      "siman": 677,
+      "chelek": "OC",
+      "categories": [
+        "halacha",
+        "torah"
+      ],
+      "topics": [
+        "Hilchos Chanukah",
+        "Chanukah",
+        "Orach Chaim"
+      ],
+      "title": "Hilchos Chanukah – Siman 677",
+      "hebrewTitle": "אורח חיים סימן תרע״ז· הלכות חנוכה",
+      "simanTitle": "The Guest on Chanuka",
+      "prevId": "hilchos-chanukah-676",
+      "nextId": "hilchos-chanukah-678"
+    },
+    {
+      "id": "hilchos-chanukah-678",
+      "kind": "study-guide",
+      "series": "Hilchos Chanukah",
+      "project": "halachah",
+      "sefer": "Halachah",
+      "siman": 678,
+      "chelek": "OC",
+      "categories": [
+        "halacha",
+        "torah"
+      ],
+      "topics": [
+        "Hilchos Chanukah",
+        "Chanukah",
+        "Orach Chaim"
+      ],
+      "title": "Hilchos Chanukah – Siman 678",
+      "hebrewTitle": "אורח חיים סימן תרע״ח· הלכות חנוכה",
+      "simanTitle": "The Shabbos Lamp Before the Chanuka Lamp",
+      "prevId": "hilchos-chanukah-677",
+      "nextId": "hilchos-chanukah-679"
+    },
+    {
+      "id": "hilchos-chanukah-679",
+      "kind": "study-guide",
+      "series": "Hilchos Chanukah",
+      "project": "halachah",
+      "sefer": "Halachah",
+      "siman": 679,
+      "chelek": "OC",
+      "categories": [
+        "halacha",
+        "torah"
+      ],
+      "topics": [
+        "Hilchos Chanukah",
+        "Chanukah",
+        "Orach Chaim"
+      ],
+      "title": "Hilchos Chanukah – Siman 679",
+      "hebrewTitle": "אורח חיים סימן תרע״ט· הלכות חנוכה",
+      "simanTitle": "The Chanuka Lamp Before the Shabbos Lamp",
+      "prevId": "hilchos-chanukah-678",
+      "nextId": "hilchos-chanukah-680"
+    },
+    {
+      "id": "hilchos-chanukah-680",
+      "kind": "study-guide",
+      "series": "Hilchos Chanukah",
+      "project": "halachah",
+      "sefer": "Halachah",
+      "siman": 680,
+      "chelek": "OC",
+      "categories": [
+        "halacha",
+        "torah"
+      ],
+      "topics": [
+        "Hilchos Chanukah",
+        "Chanukah",
+        "Orach Chaim"
+      ],
+      "title": "Hilchos Chanukah – Siman 680",
+      "hebrewTitle": "אורח חיים סימן תר״פ· הלכות חנוכה",
+      "simanTitle": "The Chanuka Lamps and the Door on Shabbos",
+      "prevId": "hilchos-chanukah-679",
+      "nextId": "hilchos-chanukah-681"
+    },
+    {
+      "id": "hilchos-chanukah-681",
+      "kind": "study-guide",
+      "series": "Hilchos Chanukah",
+      "project": "halachah",
+      "sefer": "Halachah",
+      "siman": 681,
+      "chelek": "OC",
+      "categories": [
+        "halacha",
+        "torah"
+      ],
+      "topics": [
+        "Hilchos Chanukah",
+        "Chanukah",
+        "Orach Chaim"
+      ],
+      "title": "Hilchos Chanukah – Siman 681",
+      "hebrewTitle": "אורח חיים סימן תרפ״א· הלכות חנוכה",
+      "simanTitle": "The Chanuka Lamp and Havdala",
+      "prevId": "hilchos-chanukah-680",
+      "nextId": "hilchos-chanukah-682"
+    },
+    {
+      "id": "hilchos-chanukah-682",
+      "kind": "study-guide",
+      "series": "Hilchos Chanukah",
+      "project": "halachah",
+      "sefer": "Halachah",
+      "siman": 682,
+      "chelek": "OC",
+      "categories": [
+        "halacha",
+        "torah"
+      ],
+      "topics": [
+        "Hilchos Chanukah",
+        "Chanukah",
+        "Orach Chaim"
+      ],
+      "title": "Hilchos Chanukah – Siman 682",
+      "hebrewTitle": "אורח חיים סימן תרפ״ב· הלכות חנוכה",
+      "simanTitle": "Al HaNisim",
+      "prevId": "hilchos-chanukah-681",
+      "nextId": "hilchos-chanukah-683"
+    },
+    {
+      "id": "hilchos-chanukah-683",
+      "kind": "study-guide",
+      "series": "Hilchos Chanukah",
+      "project": "halachah",
+      "sefer": "Halachah",
+      "siman": 683,
+      "chelek": "OC",
+      "categories": [
+        "halacha",
+        "torah"
+      ],
+      "topics": [
+        "Hilchos Chanukah",
+        "Chanukah",
+        "Orach Chaim"
+      ],
+      "title": "Hilchos Chanukah – Siman 683",
+      "hebrewTitle": "אורח חיים סימן תרפ״ג· הלכות חנוכה",
+      "simanTitle": "Hallel on Chanuka",
+      "prevId": "hilchos-chanukah-682",
+      "nextId": "hilchos-chanukah-684"
+    },
+    {
+      "id": "hilchos-chanukah-684",
+      "kind": "study-guide",
+      "series": "Hilchos Chanukah",
+      "project": "halachah",
+      "sefer": "Halachah",
+      "siman": 684,
+      "chelek": "OC",
+      "categories": [
+        "halacha",
+        "torah"
+      ],
+      "topics": [
+        "Hilchos Chanukah",
+        "Chanukah",
+        "Orach Chaim"
+      ],
+      "title": "Hilchos Chanukah – Siman 684",
+      "hebrewTitle": "אורח חיים סימן תרפ״ד· הלכות חנוכה",
+      "simanTitle": "The Torah Reading on Chanuka",
+      "prevId": "hilchos-chanukah-683"
+    },
+    {
+      "id": "hilchos-chanukah-670-684",
+      "kind": "study-guide",
+      "series": "Hilchos Chanukah",
+      "project": "halachah",
+      "sefer": "Halachah",
+      "chelek": "OC",
+      "categories": [
+        "halacha",
+        "torah"
+      ],
+      "topics": [
+        "Hilchos Chanukah",
+        "Chanukah",
+        "Orach Chaim"
+      ],
+      "title": "Hilchos Chanukah – Simanim 670–684",
+      "simanTitle": "Simanim 670–684"
+    },
+    {
+      "id": "miketz-chanukah-rosh-chodesh",
+      "title": "Parshas Miketz · Chanukah · Rosh Chodesh",
+      "kind": "parsha",
+      "series": "Weekly Torah",
+      "parsha": "Miketz",
+      "sefer": "Bereishis",
+      "categories": [
+        "torah"
+      ],
+      "date": "2026-12-12",
+      "dateDisplay": "December 12, 2026"
     }
   ],
   "calendarSource": "data/parsha-calendar.json"

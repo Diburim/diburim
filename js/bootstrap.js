@@ -87,12 +87,7 @@
     return /-\d{4}$/.test(String(id || ""));
   }
 
-  function pickWeeklyPiece(pieces, parsha, shabbatDate) {
-    var pool = pieces.filter(function (p) {
-      return p.parsha === parsha && isWeeklyParshaPiece(p) && p.date === shabbatDate;
-    });
-    if (!pool.length) return null;
-
+  function sortWeeklyPool(pool) {
     pool.sort(function (a, b) {
       var da = a.date || "";
       var db = b.date || "";
@@ -105,8 +100,30 @@
       if (sa !== sb) return sa - sb;
       return String(a.id).localeCompare(String(b.id));
     });
+    return pool;
+  }
 
-    return pool[0] || null;
+  function weeklyPiecesForParsha(pieces, parsha) {
+    return pieces.filter(function (p) {
+      return p.parsha === parsha && isWeeklyParshaPiece(p) && p.date;
+    });
+  }
+
+  function pickWeeklyPiece(pieces, parsha, shabbatDate) {
+    var pool = weeklyPiecesForParsha(pieces, parsha).filter(function (p) {
+      return p.date === shabbatDate;
+    });
+    if (!pool.length) return null;
+    return sortWeeklyPool(pool)[0] || null;
+  }
+
+  /** Latest earlier edition of this parsha, used until a piece dated for this Shabbat exists. */
+  function pickPriorParshaPiece(pieces, parsha, shabbatDate) {
+    var pool = weeklyPiecesForParsha(pieces, parsha).filter(function (p) {
+      return p.date < shabbatDate;
+    });
+    if (!pool.length) return null;
+    return sortWeeklyPool(pool)[0] || null;
   }
 
   function resolveThisWeekId(pieces, calendar) {
@@ -120,7 +137,13 @@
       var pick = pickWeeklyPiece(pieces, row.parshas[i], shabbatDate);
       if (pick) return pick.id;
     }
-    return null;
+    var prior = null;
+    for (var j = 0; j < row.parshas.length; j++) {
+      var older = pickPriorParshaPiece(pieces, row.parshas[j], shabbatDate);
+      if (!older) continue;
+      if (!prior || older.date > prior.date) prior = older;
+    }
+    return prior ? prior.id : null;
   }
 
   async function bootstrap() {

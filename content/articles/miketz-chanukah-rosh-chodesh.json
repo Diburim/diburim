@@ -1,0 +1,18 @@
+{
+  "body": null,
+  "bodyFormat": "html",
+  "pdf": "assets/parsha/miketz-chanukah-rosh-chodesh.pdf",
+  "printSource": "Parshas_Miketz_Diburim.pdf",
+  "catalog": {
+    "title": "Parshas Miketz · Chanukah · Rosh Chodesh",
+    "kind": "parsha",
+    "series": "Weekly Torah",
+    "parsha": "Miketz",
+    "sefer": "Bereishis",
+    "categories": [
+      "torah"
+    ],
+    "date": "2026-12-12",
+    "dateDisplay": "December 12, 2026"
+  }
+}

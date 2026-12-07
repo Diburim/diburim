@@ -279,10 +279,40 @@
   }
 
   var STUDY_GUIDE_SHELVES = [
-    { title: "Hilchos Shabbos", series: "Hilchos Shabbos" },
-    { title: "Hilchos Chanukah", series: "Hilchos Chanukah" },
-    { title: "Other chaggim", series: null, rest: true },
-    { title: "Seder HaYom", series: "Seder HaYom" }
+    {
+      id: "hilchos-shabbos",
+      title: "Hilchos Shabbos",
+      series: "Hilchos Shabbos",
+      theme: "shabbos",
+      description: "Practical study guides on the halachos of Shabbos."
+    },
+    {
+      id: "hilchos-chanukah",
+      title: "Hilchos Chanukah",
+      series: "Hilchos Chanukah",
+      theme: "chanukah",
+      description: "Sources and study guides on the halachos of Chanukah."
+    },
+    {
+      id: "kashrus",
+      title: "Kashrus",
+      series: "Kashrus",
+      theme: "kashrus",
+      description: "A practical guide to the halachos of kashrus."
+    },
+    {
+      id: "other-chaggim",
+      title: "Other chaggim",
+      series: null,
+      rest: true,
+      theme: "general"
+    },
+    {
+      id: "seder-hayom",
+      title: "Seder HaYom",
+      series: "Seder HaYom",
+      theme: "tefillah"
+    }
   ];
 
   function studyGuideShelves(pieces) {
@@ -296,19 +326,159 @@
         if (shelf.rest) return !named[p.series];
         return p.series === shelf.series;
       });
-      rows.sort(function (a, b) { return (a.siman || 0) - (b.siman || 0); });
-      return { title: shelf.title, pieces: rows };
+      rows.sort(function (a, b) {
+        if (!a.siman && b.siman) return 1;
+        if (a.siman && !b.siman) return -1;
+        return (a.siman || 0) - (b.siman || 0);
+      });
+      return {
+        id: shelf.id,
+        title: shelf.title,
+        theme: shelf.theme || "general",
+        description: shelf.description || "",
+        pieces: rows
+      };
     });
   }
 
-  function renderStudyGuideShelves(pieces, ui) {
+  function seferCover(volume, theme) {
+    var aria = volume.ariaLabel ? ' aria-label="' + escapeHtml(volume.ariaLabel) + '"' : "";
+    var kicker = volume.kicker ? '<span class="sefer-kicker">' + escapeHtml(volume.kicker) + "</span>" : "";
+    var siman = volume.simanLine ? '<span class="sefer-siman">' + escapeHtml(volume.simanLine) + "</span>" : "";
+    var divider = (kicker || siman) && (volume.title || volume.subtitle)
+      ? '<span class="sefer-divider" aria-hidden="true"></span>'
+      : "";
+    var title = volume.title ? '<span class="sefer-title">' + escapeHtml(volume.title) + "</span>" : "";
+    var subtitle = volume.subtitle ? '<span class="sefer-subtitle">' + escapeHtml(volume.subtitle) + "</span>" : "";
+    return '<a class="sefer ' + escapeHtml(theme) + '" href="' + escapeHtml(volume.url) + '"' + aria + ">" +
+      kicker + siman + divider + title + subtitle +
+      "</a>";
+  }
+
+  function studyGuideVolume(piece) {
+    return {
+      kicker: piece.chelek === "OC" ? "Orach Chaim" : "",
+      simanLine: piece.siman ? "Siman " + piece.siman : "",
+      title: piece.simanTitle || "",
+      url: "piece.html?id=" + encodeURIComponent(piece.id)
+    };
+  }
+
+  var shelfLayoutBound = false;
+
+  function layoutStackedShelves(root) {
+    var scope = root && root.querySelectorAll ? root : document;
+    scope.querySelectorAll(".bookshelf.is-stacked").forEach(function (shelf) {
+      if (!shelf._books) {
+        shelf._books = Array.prototype.slice.call(shelf.querySelectorAll("a.sefer"));
+      }
+      var width = shelf.clientWidth;
+      if (!width) return;
+      var narrow = window.matchMedia("(max-width: 760px)").matches;
+      var bookWidth = narrow ? 120 : 142;
+      var gap = 14;
+      var sample = shelf.querySelector(".shelf-books");
+      var pad = 0;
+      if (sample) {
+        var box = window.getComputedStyle(sample);
+        pad = (parseFloat(box.paddingLeft) || 0) + (parseFloat(box.paddingRight) || 0);
+      }
+      var per = Math.max(1, Math.floor((width - pad + gap) / (bookWidth + gap)));
+      if (shelf._per === per && shelf.querySelector(".shelf-row")) return;
+      shelf._per = per;
+      shelf.replaceChildren();
+      shelf._books.forEach(function (book, index) {
+        if (index % per === 0) {
+          var row = document.createElement("div");
+          row.className = "shelf-row";
+          var rowBooks = document.createElement("div");
+          rowBooks.className = "shelf-books";
+          var plank = document.createElement("div");
+          plank.className = "shelf-plank";
+          row.appendChild(rowBooks);
+          row.appendChild(plank);
+          shelf.appendChild(row);
+        }
+        shelf.lastElementChild.querySelector(".shelf-books").appendChild(book);
+      });
+    });
+  }
+
+  function bindShelfLayout() {
+    if (shelfLayoutBound) return;
+    shelfLayoutBound = true;
+    var timer;
+    window.addEventListener("resize", function () {
+      window.clearTimeout(timer);
+      timer = window.setTimeout(function () { layoutStackedShelves(document); }, 80);
+    });
+  }
+
+  function renderBookshelves(pieces, ui, options) {
+    options = options || {};
+    var limit = options.limit === 0 ? 0 : (options.limit || 6);
+    var onlyId = options.collectionId || "";
     var pending = ui.contentPending || "[CONTENT PENDING]";
-    return studyGuideShelves(pieces).map(function (shelf) {
-      var body = shelf.pieces.length
-        ? '<div class="index-list">' + shelf.pieces.map(editorialCard).join("") + "</div>"
-        : '<p class="muted">' + escapeHtml(pending) + "</p>";
-      return '<section class="study-shelf"><h2>' + escapeHtml(shelf.title) + "</h2>" + body + "</section>";
+    var shelves = studyGuideShelves(pieces).filter(function (shelf) {
+      return !onlyId || shelf.id === onlyId;
+    });
+    if (onlyId && !shelves.length) {
+      return '<p class="muted">' + escapeHtml(pending) + "</p>";
+    }
+    return shelves.map(function (shelf) {
+      var volumes = shelf.pieces.map(studyGuideVolume);
+      var shown = limit && volumes.length > limit ? volumes.slice(0, limit) : volumes;
+      var books = shown.map(function (volume) {
+        return seferCover(volume, shelf.theme);
+      }).join("");
+      if (limit && volumes.length > limit) {
+        var remaining = volumes.length - limit;
+        books += seferCover({
+          title: "…",
+          subtitle: "More Volumes",
+          url: "project.html?id=halachah&collection=" + encodeURIComponent(shelf.id),
+          ariaLabel: remaining + " more " + (remaining === 1 ? "volume" : "volumes") + " of " + shelf.title
+        }, "more-volumes");
+      }
+      var stacked = !limit && volumes.length;
+      var bookRow = !volumes.length
+        ? '<div class="bookshelf"><p class="muted shelf-empty">' + escapeHtml(pending) + '</p><div class="shelf-plank"></div></div>'
+        : stacked
+          ? '<div class="bookshelf is-stacked"><div class="shelf-books">' + books + "</div></div>"
+          : '<div class="bookshelf"><div class="shelf-books">' + books + '</div><div class="shelf-plank"></div></div>';
+      var countLabel = volumes.length + (volumes.length === 1 ? " volume" : " volumes");
+      var collectionUrl = "project.html?id=halachah&collection=" + encodeURIComponent(shelf.id);
+      var viewLink = volumes.length && limit
+        ? '<a class="collection-link" href="' + collectionUrl + '">View collection →</a>'
+        : "";
+      return '<section class="library-shelf' + (stacked ? " is-open" : "") + '" id="' + escapeHtml(shelf.id) + '">' +
+        '<div class="shelf-information">' +
+          "<h2>" + escapeHtml(shelf.title) + "</h2>" +
+          (shelf.description ? "<p>" + escapeHtml(shelf.description) + "</p>" : "") +
+          '<div class="shelf-count">' + escapeHtml(countLabel) + "</div>" +
+          viewLink +
+        "</div>" +
+        bookRow +
+      "</section>";
     }).join("");
+  }
+
+  function renderHalachahLibrary(pieces, ui, collectionId) {
+    var shelves = renderBookshelves(pieces, ui, {
+      collectionId: collectionId,
+      limit: collectionId ? 0 : 6
+    });
+    var crumbs = collectionId
+      ? '<p class="crumbs"><a href="project.html?id=halachah">Halachah Library</a></p>'
+      : '<p class="crumbs"><a href="projects.html">Projects</a></p>';
+    return '<section class="torah-library" id="project-library">' +
+      crumbs +
+      '<header class="library-heading">' +
+        "<h1>Halachah Library</h1>" +
+        "<p>Study guides and practical halachah.</p>" +
+      "</header>" +
+      '<div id="library-shelves">' + shelves + "</div>" +
+    "</section>";
   }
 
   function editorialCard(p) {
@@ -688,9 +858,13 @@
       meta.textContent = list.length + (list.length === 1 ? " piece" : " pieces");
       var groupGuides = !state.q && (state.browse === "halacha" || state.category === "halacha" || state.sefer === "Halachah");
       if (groupGuides) {
-        results.innerHTML = renderStudyGuideShelves(list, ui);
+        results.classList.remove("index-list");
+        results.innerHTML = '<div class="torah-library">' + renderBookshelves(list, ui, { limit: 6 }) + "</div>";
+        layoutStackedShelves(results);
+        bindShelfLayout();
         return;
       }
+      results.classList.add("index-list");
       if (!list.length) {
         let msg = ui.libraryEmpty || "[CONTENT PENDING]";
         if (!pieces.length && window.DIBURIM_BOOTSTRAP_ERROR === "catalog-empty") {
@@ -952,18 +1126,32 @@
         if (a.kind === "study-guide" && b.kind === "study-guide") return (a.siman || 0) - (b.siman || 0);
         return (a.date || "") < (b.date || "") ? 1 : -1;
       });
+    if (project.id === "halachah") {
+      var main = document.getElementById("content");
+      if (main) {
+        main.classList.remove("narrow");
+        main.classList.remove("wrap");
+        main.style.width = "min(1400px, calc(100% - 48px))";
+        main.style.marginInline = "auto";
+      }
+      mount.classList.remove("piece-body");
+      var collectionId = new URLSearchParams(window.location.search).get("collection") || "";
+      document.title = "Halachah Library · Diburim";
+      mount.innerHTML = renderHalachahLibrary(linked, ui, collectionId);
+      layoutStackedShelves(mount);
+      bindShelfLayout();
+      return;
+    }
     mount.innerHTML =
       '<p class="crumbs"><a href="projects.html">Projects</a></p>' +
       (project.status ? '<p class="kicker">' + escapeHtml(project.status) + "</p>" : "") +
       "<h1>" + escapeHtml(project.title) + "</h1>" +
       (project.hebrew ? '<p class="piece-he hebrew" lang="he">' + escapeHtml(project.hebrew) + "</p>" : "") +
-      (project.body ? '<div class="piece-body">' + project.body + "</div>" : (project.id === "halachah" ? "" : "<p class=\"muted\">" + escapeHtml(ui.contentPending || "[CONTENT PENDING]") + "</p>")) +
+      (project.body ? '<div class="piece-body">' + project.body + "</div>" : "<p class=\"muted\">" + escapeHtml(ui.contentPending || "[CONTENT PENDING]") + "</p>") +
       (project.id === "shulchan-aruch"
         ? '<div class="actions">' + shulchanActionButtons(cfg, ui, { hubLink: true }) + "</div>"
         : (project.href ? '<p><a class="btn btn-navy" href="' + escapeHtml(project.href) + '">Open</a></p>' : "")) +
-      (project.id === "halachah"
-        ? renderStudyGuideShelves(linked, ui)
-        : (linked.length ? '<h2>Published pieces</h2><div class="index-list">' + linked.map(editorialCard).join("") + "</div>" : ""));
+      (linked.length ? '<h2>Published pieces</h2><div class="index-list">' + linked.map(editorialCard).join("") + "</div>" : "");
   }
 
   function initSearch(pieces, ui) {

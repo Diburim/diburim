@@ -516,6 +516,233 @@ p { margin: 0 0 0.9em; }
 
 .study-shelf { margin-top: 2.2rem; }
 .study-shelf h2 { margin: 0 0 0.35rem; font-size: 1.65rem; }
+
+.torah-library {
+  max-width: 1400px;
+  margin: 0 auto;
+  padding: 12px 0 40px;
+  color: var(--navy);
+}
+.torah-library .library-heading { margin-bottom: 28px; }
+.torah-library .library-heading h1 {
+  font-family: var(--serif);
+  font-size: clamp(32px, 4vw, 52px);
+  font-weight: 560;
+  margin: 0 0 12px;
+  color: var(--navy);
+}
+.torah-library .library-heading h1:after {
+  content: "";
+  display: block;
+  width: 65px;
+  height: 3px;
+  background: var(--gold);
+  margin-top: 12px;
+}
+.torah-library .library-heading p {
+  font-family: var(--serif);
+  font-style: italic;
+  font-size: 1.2rem;
+  color: var(--muted);
+  margin: 0;
+}
+.torah-library .library-shelf {
+  display: grid;
+  grid-template-columns: 260px minmax(0, 1fr);
+  align-items: end;
+  gap: 30px;
+  padding: 28px 0 8px;
+}
+.torah-library .library-shelf.is-open { align-items: start; }
+.torah-library .shelf-information h2 {
+  font-family: var(--serif);
+  font-size: 1.85rem;
+  font-weight: 560;
+  margin: 0 0 8px;
+  color: var(--navy);
+}
+.torah-library .shelf-information p {
+  font-size: 1rem;
+  line-height: 1.5;
+  margin: 0 0 10px;
+  color: var(--ink);
+  max-width: 16rem;
+}
+.torah-library .shelf-count {
+  font-size: 0.82rem;
+  color: var(--faint);
+  margin-bottom: 8px;
+}
+.torah-library a.collection-link {
+  display: inline-block;
+  color: #96703b;
+  text-decoration: none;
+  font-size: 0.98rem;
+}
+.torah-library a.collection-link:hover { text-decoration: underline; color: #96703b; }
+.torah-library .bookshelf { min-width: 0; }
+.torah-library .bookshelf.is-stacked {
+  display: flex;
+  flex-direction: column;
+  gap: 26px;
+}
+.torah-library .shelf-books {
+  display: flex;
+  align-items: flex-end;
+  gap: 14px;
+  overflow-x: auto;
+  overscroll-behavior-x: contain;
+  padding: 110px 8px 6px;
+  scrollbar-width: thin;
+  scrollbar-color: #ba9b70 transparent;
+}
+.torah-library .bookshelf.is-stacked .shelf-books {
+  overflow: visible;
+  flex-wrap: nowrap;
+  padding: 16px 0 6px;
+}
+.torah-library .shelf-plank {
+  height: 10px;
+  border-radius: 2px;
+  background: linear-gradient(to bottom, #d5b18b 0%, #b88a5e 45%, #8b603a 100%);
+  box-shadow: 0 5px 8px #00000020;
+}
+.torah-library .shelf-empty { margin: 0 0 12px; }
+.torah-library a.sefer {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  flex: 0 0 142px;
+  width: 142px;
+  height: 210px;
+  padding: 16px 12px;
+  box-sizing: border-box;
+  border-radius: 3px 6px 6px 3px;
+  color: #efdeb3;
+  text-decoration: none;
+  text-align: center;
+  font-family: var(--serif);
+  overflow: hidden;
+  z-index: 1;
+  background-image: linear-gradient(90deg, #00000055 0%, #ffffff15 5%, #00000030 8%, transparent 12%);
+  box-shadow: 3px 2px 5px #00000030;
+  transition: flex-basis 180ms ease, width 180ms ease, box-shadow 180ms ease, transform 180ms ease;
+}
+.torah-library a.sefer:before {
+  content: "";
+  position: absolute;
+  inset: 9px 8px 9px 15px;
+  border: 3px double #c5a66a;
+  border-radius: 2px;
+  pointer-events: none;
+}
+.torah-library a.sefer:hover,
+.torah-library a.sefer:focus-visible {
+  height: auto;
+  min-height: 210px;
+  overflow: visible;
+  z-index: 6;
+  transform: translateY(-10px) scale(1.38);
+  transform-origin: center bottom;
+  box-shadow: 8px 18px 24px #00000045;
+  color: #efdeb3;
+}
+.torah-library a.sefer:focus-visible {
+  outline: 3px solid #b88a5e;
+  outline-offset: 3px;
+}
+.torah-library .sefer-kicker {
+  font-size: 12px;
+  letter-spacing: 0.03em;
+  line-height: 1.15;
+  color: #e7d7a4;
+}
+.torah-library .sefer-siman {
+  margin-top: 3px;
+  font-size: 15px;
+  font-weight: 650;
+  line-height: 1.15;
+  color: inherit;
+}
+.torah-library .sefer-title {
+  font-size: 13px;
+  font-weight: 560;
+  line-height: 1.25;
+  color: inherit;
+  max-width: 100%;
+  display: -webkit-box;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 3;
+  overflow: hidden;
+}
+.torah-library a.sefer:hover .sefer-kicker,
+.torah-library a.sefer:focus-visible .sefer-kicker { font-size: 14px; }
+.torah-library a.sefer:hover .sefer-siman,
+.torah-library a.sefer:focus-visible .sefer-siman { font-size: 20px; }
+.torah-library a.sefer:hover .sefer-title,
+.torah-library a.sefer:focus-visible .sefer-title {
+  display: block;
+  -webkit-line-clamp: unset;
+  overflow: visible;
+  font-size: 18px;
+  line-height: 1.25;
+}
+.torah-library .sefer-divider {
+  display: block;
+  width: 30px;
+  height: 1px;
+  flex: 0 0 auto;
+  background: #c5a66a;
+  margin: 8px auto;
+}
+.torah-library .sefer-subtitle {
+  font-size: 14px;
+  line-height: 1.3;
+  color: inherit;
+}
+.torah-library a.sefer.shabbos { background-color: #243449; }
+.torah-library a.sefer.chanukah { background-color: #633337; }
+.torah-library a.sefer.kashrus { background-color: #304b3a; }
+.torah-library a.sefer.general { background-color: #554537; }
+.torah-library a.sefer.tefillah { background-color: #554537; }
+.torah-library a.sefer.yom-tov { background-color: #49405b; }
+.torah-library a.sefer.more-volumes {
+  background-color: #eae0cb;
+  background-image: none;
+  color: #59472e;
+}
+.torah-library a.sefer.more-volumes:hover { color: #59472e; }
+.torah-library a.sefer.more-volumes:before { border-color: #c4b496; }
+.torah-library a.sefer.more-volumes .sefer-divider { background: #b7a588; }
+
+@media (max-width: 760px) {
+  .torah-library .library-shelf {
+    grid-template-columns: 1fr;
+    gap: 12px;
+    padding: 24px 0 8px;
+  }
+  .torah-library .shelf-information h2 { font-size: 1.5rem; }
+  .torah-library .shelf-information p { max-width: none; }
+  .torah-library a.sefer {
+    flex-basis: 120px;
+    width: 120px;
+    height: 176px;
+    padding: 12px 10px;
+  }
+  .torah-library a.sefer:hover,
+  .torah-library a.sefer:focus-visible {
+    min-height: 190px;
+  }
+  .torah-library .sefer-kicker { font-size: 11px; }
+  .torah-library .sefer-siman { font-size: 13px; }
+  .torah-library .sefer-title { font-size: 12px; }
+  .torah-library .sefer-subtitle { font-size: 12px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .torah-library a.sefer { transition: none; }
+}
 .index-list { display: flex; flex-direction: column; gap: 0; }
 .index-entry {
   padding: 1.35rem 0;
